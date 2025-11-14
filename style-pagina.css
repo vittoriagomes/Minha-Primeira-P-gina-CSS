@@ -1,0 +1,74 @@
+:root {
+    --color-bg-light: #f7fafc; /* Cinza claro, cor de fundo padrão */
+    --color-bg-dark: #1a202c;
+    --color-text-light: #2d3748;
+    --color-text-dark: #a0aec0;
+    --color-primary: #48bb78; /* Verde */
+    --color-secondary: #6b46c1; /* Roxo */
+    --color-error: #e53e3e; /* Vermelho */
+}
+
+/* Define a cor de fundo padrão e remove margens (Requisito 2) */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+    /* Transição suave para a mudança de tema */
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Container para centralizar o conteúdo (Requisito 2) */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 40px); /* 100% da altura menos o padding do body */
+    text-align: center;
+}
+
+/* Estilo do cabeçalho */
+#saudacao {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    margin-bottom: 30px;
+    color: var(--color-primary);
+    transition: color 0.5s ease;
+    padding: 0 10px;
+}
+
+/* Estilo do botão (Requisito 2: Dê um tamanho legal) */
+#botao-acao {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    outline: none;
+}
+
+#botao-acao:hover {
+    background-color: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos de modo noturno (serão adicionados pela classe 'dark-mode' via JS) */
+.dark-mode body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+}
+
+.dark-mode #saudacao {
+    color: var(--color-error); /* Muda a cor do título no modo noturno */
+}
+
+.dark-mode #botao-acao {
+    background-color: var(--color-secondary); /* Muda a cor do botão no modo noturno */
+}
